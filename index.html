@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Training Portal - ZGHighLevelDevs</title>
+  <meta name="description" content="Access our step-by-step CRM training simulations, lead pipeline tutorials, quote conversion processes, and delivery milestones.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="header-wrapper">
+    <!-- Logo Container: Auto-degrades to CSS layout if images/logo.png is absent -->
+    <div class="logo-container" id="logoContainer">
+      <div class="zg-logo">
+        <img class="zg-logo-img" src="images/logo.jpeg" alt="ZGHighLevelDevs Logo">
+        <!-- <span id="logoFallbackText" style="display: none; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: 1px; color: var(--text-main);">
+          <span style="color: var(--text-highlight);">ZG</span> HighLevelDevs
+        </span> -->
+      </div>
+    </div>
+
+    <!-- Title & Stats Badge -->
+    <div class="intro-section">
+      <div class="intro-content">
+        <div class="sop-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          SOP & Operational Excellence
+        </div>
+        <h1 class="main-title">System Training</h1>
+        <p class="intro-desc">
+          Master our CRM operations, lead pipelines, quote conversions, and delivery milestones. Click play on any card to launch the interactive simulation video.
+        </p>
+      </div>
+
+      <!-- Live Statistics -->
+      <div class="stats-container">
+        <div class="stat-item">
+          <div class="stat-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-label">Modules</div>
+            <div class="stat-value" id="statsModules">9 Stages</div>
+          </div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-label">Duration</div>
+            <div class="stat-value" id="statsDuration">17 mins 59 secs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filter Buttons & Search -->
+  <section class="toolbar-wrapper">
+    <div class="filters-tabs" role="tablist">
+      <button class="filter-btn active" data-filter="All" role="tab" aria-selected="true">All</button>
+      <button class="filter-btn" data-filter="Leads" role="tab" aria-selected="false">Leads</button>
+      <button class="filter-btn" data-filter="Bookings" role="tab" aria-selected="false">Bookings</button>
+      <button class="filter-btn" data-filter="Quotes" role="tab" aria-selected="false">Quotes</button>
+      <button class="filter-btn" data-filter="Jobs" role="tab" aria-selected="false">Jobs</button>
+    </div>
+    
+    <div class="search-container">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search stages..." aria-label="Search guides">
+    </div>
+  </section>
+
+  <!-- Cards Grid Area -->
+  <main class="main-content">
+    <div class="video-grid" id="cardsGrid">
+      <!-- Injected Dynamically by app.js -->
+    </div>
+  </main>
+
+  <!-- Sleek Lightbox Video Modal -->
+  <div class="modal-overlay" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Training Simulation</h3>
+        <button class="close-btn" id="closeModalBtn" aria-label="Close training video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <video class="modal-video" id="modalVideoPlayer" controls playsinline>
+          <!-- Source will be inserted dynamically by app.js -->
+          Your browser does not support HTML5 video player.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="footer-wrapper">
+    <div class="footer-inner">
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p><a href="mailto:zghighleveldevs@gmail.com">zghighleveldevs@gmail.com</a></p>
+        <p><a href="tel:+923104168315">(92) 310-416-8315</a></p>
+      </div>
+      <div class="footer-copyright">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>&copy; 2026 ZGHighLevelDevs. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

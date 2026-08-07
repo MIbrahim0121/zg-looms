@@ -1,0 +1,287 @@
+// ZGHighLevelDevs Loom Videos Showcase logic
+
+// Default sample video URL used if local video is not yet present
+const DEFAULT_SAMPLE_VIDEO = "https://assets.mixkit.co/videos/preview/mixkit-forest-stream-in-the-sunlight-529-large.mp4";
+
+// Initial Video Data based on user screenshot
+const videoData = [
+  {
+    id: "new-lead",
+    title: "New Lead",
+    category: "Leads",
+    level: "Beginner",
+    duration: "1m 55s",
+    durationSeconds: 115,
+    videoUrl: "videos/new-lead.mp4", // User can upload to videos/new-lead.mp4
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>`
+  },
+  {
+    id: "no-answer",
+    title: "No Answer",
+    category: "Leads",
+    level: "Beginner",
+    duration: "2m 7s",
+    durationSeconds: 127,
+    videoUrl: "videos/no-answer.mp4",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="17" x2="15" y2="7"></line></svg>`
+  },
+  // {
+  //   id: "not-ready-yet",
+  //   title: "Not Ready Yet",
+  //   category: "Leads",
+  //   level: "Intermediate",
+  //   duration: "1m 44s",
+  //   durationSeconds: 104,
+  //   videoUrl: "videos/not-ready-yet.mp4",
+  //   icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`
+  // },
+  // {
+  //   id: "call-booked",
+  //   title: "Call Booked – Call No Show",
+  //   category: "Bookings",
+  //   level: "Beginner",
+  //   duration: "3m 39s",
+  //   durationSeconds: 219,
+  //   videoUrl: "videos/call-booked.mp4",
+  //   icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M9 16l2 2 4-4"></path></svg>`
+  // },
+  // {
+  //   id: "unqualified",
+  //   title: "Unqualified",
+  //   category: "Leads",
+  //   level: "Intermediate",
+  //   duration: "1m 10s",
+  //   durationSeconds: 70,
+  //   videoUrl: "videos/unqualified.mp4",
+  //   icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" y1="11" x2="22" y2="16"></line><line x1="22" y1="11" x2="17" y2="16"></line></svg>`
+  // },
+  // {
+  //   id: "site-visit-booked",
+  //   title: "Site Visit Booked",
+  //   category: "Bookings",
+  //   level: "Intermediate",
+  //   duration: "1m 39s",
+  //   durationSeconds: 99,
+  //   videoUrl: "videos/site-visit-booked.mp4",
+  //   icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path><circle cx="12" cy="10" r="3"></circle></svg>`
+  // },
+  // {
+  //   id: "quote-sent",
+  //   title: "Quote Sent – Quote Lost – Quote FollowUp",
+  //   category: "Quotes",
+  //   level: "Advanced",
+  //   duration: "3m 28s",
+  //   durationSeconds: 208,
+  //   videoUrl: "videos/quote-sent.mp4",
+  //   icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>`
+  // },
+  // {
+  //   id: "quote-won",
+  //   title: "Quote Won",
+  //   category: "Quotes",
+  //   level: "Intermediate",
+  //   duration: "0m 50s",
+  //   durationSeconds: 50,
+  //   videoUrl: "videos/quote-won.mp4",
+  //   icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>`
+  // },
+  // {
+  //   id: "job-in-progress",
+  //   title: "Job In Progress – Job Completed",
+  //   category: "Jobs",
+  //   level: "Advanced",
+  //   duration: "1m 27s",
+  //   durationSeconds: 87,
+  //   videoUrl: "videos/job-in-progress.mp4",
+  //   icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>`
+  // }
+];
+
+// App State
+let activeFilter = "All";
+let searchQuery = "";
+
+// Elements
+const cardsGrid = document.getElementById("cardsGrid");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const searchInput = document.getElementById("searchInput");
+const statsModules = document.getElementById("statsModules");
+const statsDuration = document.getElementById("statsDuration");
+const videoModal = document.getElementById("videoModal");
+const modalVideoPlayer = document.getElementById("modalVideoPlayer");
+const modalTitle = document.getElementById("modalTitle");
+const closeModalBtn = document.getElementById("closeModalBtn");
+
+// Initialize application
+document.addEventListener("DOMContentLoaded", () => {
+  renderCards();
+  setupFilters();
+  setupSearch();
+  setupModal();
+});
+
+// Render the grid of cards
+function renderCards() {
+  cardsGrid.innerHTML = "";
+
+  // Filter videoData
+  const filteredData = videoData.filter(video => {
+    const matchesFilter = activeFilter === "All" || video.category.toLowerCase() === activeFilter.toLowerCase();
+    const matchesSearch = video.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                          video.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          video.level.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesFilter && matchesSearch;
+  });
+
+  // Update statistics based on dynamic rendering
+  updateStats(filteredData);
+
+  if (filteredData.length === 0) {
+    cardsGrid.innerHTML = `
+      <div class="no-results">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="no-results-icon">
+          <circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <p>No video guides match your search terms.</p>
+      </div>
+    `;
+    return;
+  }
+
+  filteredData.forEach(video => {
+    const card = document.createElement("div");
+    card.className = "video-card";
+    
+    // Add custom borders based on level or category for high aesthetic value
+    card.setAttribute("data-category", video.category.toLowerCase());
+    card.setAttribute("data-level", video.level.toLowerCase());
+
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="badge-group">
+          <span class="badge badge-category badge-${video.category.toLowerCase()}">${video.category.toUpperCase()}</span>
+          <span class="badge badge-level"><span class="level-indicator level-${video.level.toLowerCase()}"></span>${video.level}</span>
+        </div>
+        <div class="card-icon">
+          ${video.icon}
+        </div>
+      </div>
+      
+      <h3 class="card-title">${video.title}</h3>
+      
+      <div class="video-preview-container" onclick="openVideoPlayer('${video.title}', '${video.videoUrl}')">
+        <div class="play-btn-circle">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="play-icon">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </div>
+        <div class="waveform-animation">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+          <span class="bar bar-4"></span>
+          <span class="bar bar-5"></span>
+        </div>
+        <span class="plays-label">Plays Local video</span>
+      </div>
+      
+      <div class="card-footer">
+        <span class="duration-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="duration-icon">
+            <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          ${video.duration}
+        </span>
+      </div>
+    `;
+    cardsGrid.appendChild(card);
+  });
+}
+
+// Update Statistics dynamically
+function updateStats(dataList) {
+  // Modules count
+  statsModules.textContent = `${dataList.length} ${dataList.length === 1 ? 'Stage' : 'Stages'}`;
+
+  // Total Duration Calculation
+  const totalSeconds = dataList.reduce((acc, curr) => acc + curr.durationSeconds, 0);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  
+  if (totalSeconds > 0) {
+    statsDuration.textContent = `${minutes} mins ${seconds} secs`;
+  } else {
+    statsDuration.textContent = `0 mins 0 secs`;
+  }
+}
+
+// Set up Category Filtering tabs
+function setupFilters() {
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+      activeFilter = button.getAttribute("data-filter");
+      renderCards();
+    });
+  });
+}
+
+// Set up Search inputs
+function setupSearch() {
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderCards();
+  });
+}
+
+// Setup Lightbox Modal actions
+function setupModal() {
+  closeModalBtn.addEventListener("click", closeVideoPlayer);
+  
+  // Close on outer click
+  videoModal.addEventListener("click", (e) => {
+    if (e.target === videoModal) {
+      closeVideoPlayer();
+    }
+  });
+
+  // Close on ESC keypress
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && videoModal.classList.contains("active")) {
+      closeVideoPlayer();
+    }
+  });
+}
+
+// Open Lightbox Video Player
+function openVideoPlayer(title, url) {
+  modalTitle.textContent = title;
+  
+  // Create dynamic source
+  const source = document.createElement("source");
+  source.src = url;
+  source.type = "video/mp4";
+  
+  // Error handling if local file isn't uploaded yet - fall back to sample
+  const fallbackSource = document.createElement("source");
+  fallbackSource.src = DEFAULT_SAMPLE_VIDEO;
+  fallbackSource.type = "video/mp4";
+
+  modalVideoPlayer.innerHTML = "";
+  modalVideoPlayer.appendChild(source);
+  modalVideoPlayer.appendChild(fallbackSource);
+  
+  videoModal.classList.add("active");
+  modalVideoPlayer.load();
+  modalVideoPlayer.play().catch(error => {
+    console.log("Autoplay blocked or video error: ", error);
+  });
+}
+
+// Close Lightbox Video Player
+function closeVideoPlayer() {
+  videoModal.classList.remove("active");
+  modalVideoPlayer.pause();
+  modalVideoPlayer.innerHTML = "";
+}
