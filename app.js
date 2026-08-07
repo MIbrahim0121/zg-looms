@@ -5,12 +5,12 @@ const DEFAULT_SAMPLE_VIDEO = "https://assets.mixkit.co/videos/preview/mixkit-for
 // Initial Video Data based on user screenshot
 const videoData = [
   {
-    id: "new-lead",
-    title: "New Lead",
-    category: "Leads",
+    id: "redirect article",
+    title: "Redirect Article and Create New pages",
+    category: "Article",
     level: "Beginner",
-    duration: "1m 55s",
-    durationSeconds: 115,
+    duration: "5 min",
+    // durationSeconds: 115,
     videoUrl: "videos/redirect.mp4", // User can upload to videos/new-lead.mp4
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>`
   },
