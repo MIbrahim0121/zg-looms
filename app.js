@@ -102,7 +102,7 @@ let searchQuery = "";
 
 // Elements
 const cardsGrid = document.getElementById("cardsGrid");
-const filterButtons = document.querySelectorAll(".filter-btn");
+const filtersTabs = document.getElementById("filtersTabs");
 const searchInput = document.getElementById("searchInput");
 const statsModules = document.getElementById("statsModules");
 const statsDuration = document.getElementById("statsDuration");
@@ -110,6 +110,7 @@ const videoModal = document.getElementById("videoModal");
 const modalVideoPlayer = document.getElementById("modalVideoPlayer");
 const modalTitle = document.getElementById("modalTitle");
 const closeModalBtn = document.getElementById("closeModalBtn");
+let filterButtons = [];
 
 // Initialize application
 document.addEventListener("DOMContentLoaded", () => {
@@ -119,15 +120,30 @@ document.addEventListener("DOMContentLoaded", () => {
   setupModal();
 });
 
+function matchesActiveFilter(video, filterValue) {
+  if (filterValue === "All") return true;
+
+  const normalizedFilter = filterValue.toLowerCase();
+  const category = (video.category || "").toLowerCase();
+  const id = (video.id || "").toLowerCase();
+
+  return category === normalizedFilter || id === normalizedFilter || category.includes(normalizedFilter) || id.includes(normalizedFilter);
+}
+
+function isLoomLink(url) {
+  return /(^|\.)loom\.com\//i.test(url || "");
+}
+
 // Render the grid of cards
 function renderCards() {
   cardsGrid.innerHTML = "";
 
   // Filter videoData
   const filteredData = videoData.filter(video => {
-    const matchesFilter = activeFilter === "All" || video.category.toLowerCase() === activeFilter.toLowerCase();
-    const matchesSearch = video.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          video.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    const matchesFilter = matchesActiveFilter(video, activeFilter);
+    const matchesSearch = video.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          (video.category || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          (video.id || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
                           video.level.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesFilter && matchesSearch;
   });
@@ -154,6 +170,7 @@ function renderCards() {
     // Add custom borders based on level or category for high aesthetic value
     card.setAttribute("data-category", video.category.toLowerCase());
     card.setAttribute("data-level", video.level.toLowerCase());
+    const previewLabel = isLoomLink(video.videoUrl) ? "Open Loom video" : "Plays Local video";
 
     card.innerHTML = `
       <div class="card-header">
@@ -181,7 +198,7 @@ function renderCards() {
           <span class="bar bar-4"></span>
           <span class="bar bar-5"></span>
         </div>
-        <span class="plays-label">Plays Local video</span>
+        <span class="plays-label">${previewLabel}</span>
       </div>
       
       <div class="card-footer">
@@ -214,15 +231,49 @@ function updateStats(dataList) {
   }
 }
 
+function buildFilterOptions() {
+  const options = ["All"];
+  const seen = new Set(options);
+
+  videoData.forEach(video => {
+    const category = video.category?.trim();
+    if (category && !seen.has(category)) {
+      seen.add(category);
+      options.push(category);
+    }
+  });
+
+  return options;
+}
+
 // Set up Category Filtering tabs
 function setupFilters() {
-  filterButtons.forEach(button => {
+  const filterOptions = buildFilterOptions();
+  filtersTabs.innerHTML = "";
+  filterButtons = [];
+
+  filterOptions.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = `filter-btn${index === 0 ? " active" : ""}`;
+    button.setAttribute("data-filter", option);
+    button.setAttribute("role", "tab");
+    button.setAttribute("aria-selected", index === 0 ? "true" : "false");
+    button.textContent = option;
+
     button.addEventListener("click", () => {
-      filterButtons.forEach(btn => btn.classList.remove("active"));
+      filterButtons.forEach(btn => {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-selected", "false");
+      });
+
       button.classList.add("active");
+      button.setAttribute("aria-selected", "true");
       activeFilter = button.getAttribute("data-filter");
       renderCards();
     });
+
+    filtersTabs.appendChild(button);
+    filterButtons.push(button);
   });
 }
 
@@ -255,6 +306,11 @@ function setupModal() {
 
 // Open Lightbox Video Player
 function openVideoPlayer(title, url) {
+  if (isLoomLink(url)) {
+    window.location.href = url;
+    return;
+  }
+
   modalTitle.textContent = title;
   
   // Create dynamic source
