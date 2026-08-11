@@ -5,45 +5,45 @@ const DEFAULT_SAMPLE_VIDEO = "https://assets.mixkit.co/videos/preview/mixkit-for
 // Initial Video Data based on user screenshot
 const videoData = [
   {
-    id: "redirect article",
+    id: "Redirect article",
     title: "Redirect Article and Create New pages",
-    category: "Article",
+    category: "Redirect",
     level: "Beginner",
     duration: "5 min",
     // durationSeconds: 115,
-    videoUrl: "videos/redirect.mp4", // User can upload to videos/new-lead.mp4
+    videoUrl: "https://www.loom.com/share/cdd28c15b43446ad825fffa4498f23ef", // User can upload to videos/new-lead.mp4
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>`
   },
   {
-    id: "redirecting btns",
+    id: "Redirecting btns",
     title: "Redirecting Follow Buttons",
-    category: "Redirecting",
+    category: "Redirect",
     level: "Beginner",
     duration: "2m 7s",
     // durationSeconds: 127,
-    videoUrl: "videos/followBtns.mp4",
+    videoUrl: "https://www.loom.com/share/8b682cde60284facb406a41844033b29",
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="17" x2="15" y2="7"></line></svg>`
   },
-  // {
-  //   id: "not-ready-yet",
-  //   title: "Not Ready Yet",
-  //   category: "Leads",
-  //   level: "Intermediate",
-  //   duration: "1m 44s",
-  //   durationSeconds: 104,
-  //   videoUrl: "videos/not-ready-yet.mp4",
-  //   icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`
-  // },
-  // {
-  //   id: "call-booked",
-  //   title: "Call Booked – Call No Show",
-  //   category: "Bookings",
-  //   level: "Beginner",
-  //   duration: "3m 39s",
-  //   durationSeconds: 219,
-  //   videoUrl: "videos/call-booked.mp4",
-  //   icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M9 16l2 2 4-4"></path></svg>`
-  // },
+  {
+    id: "Editing code",
+    title: "Editing two code sections in website",
+    category: "Editing",
+    level: "Intermediate",
+    duration: "1m 44s",
+    durationSeconds: 104,
+    videoUrl: "https://www.loom.com/share/4915ae7e2ec64283b2748d9c44d50068",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`
+  },
+  {
+    id: "Edit article",
+    title: "How to edit Articles",
+    category: "Editing",
+    level: "Beginner",
+    duration: "3m 39s",
+    durationSeconds: 219,
+    videoUrl: "https://www.loom.com/share/ad945750911a44d8ade9d09df0e31479",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M9 16l2 2 4-4"></path></svg>`
+  },
   // {
   //   id: "unqualified",
   //   title: "Unqualified",
