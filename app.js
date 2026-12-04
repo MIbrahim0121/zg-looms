@@ -64,6 +64,56 @@ const videoData = [
     videoUrl: "https://www.loom.com/share/0116ed50a9644b63ab61cc9e5a3bd75c",
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" y1="11" x2="22" y2="16"></line><line x1="22" y1="11" x2="17" y2="16"></line></svg>`
   },
+  {
+    id: "How to Edit Hyperlinked and Edit Home Clone Page",
+    title: "How to Edit Hyperlinked and Edit Home Clone Page",
+    category: "Editing",
+    level: "Intermediate",
+    duration: "1m 26s",
+    durationSeconds: 70,
+    videoUrl: "https://www.loom.com/share/a1a60dbf32a14b41af3186fabff775b0",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" y1="11" x2="22" y2="16"></line><line x1="22" y1="11" x2="17" y2="16"></line></svg>`
+  },
+  {
+    id: "How to Edit Articles Page",
+    title: "How to Edit Articles Page",
+    category: "Editing",
+    level: "Intermediate",
+    duration: "1m 26s",
+    durationSeconds: 70,
+    videoUrl: "https://www.loom.com/share/f8a0bb8604044cc4a90dfbdbc3b715d3",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" y1="11" x2="22" y2="16"></line><line x1="22" y1="11" x2="17" y2="16"></line></svg>`
+  },
+  {
+    id: "Edit About Us Page Without Coding",
+    title: "Edit About Us Page Without Coding",
+    category: "Editing",
+    level: "Intermediate",
+    duration: "1m 26s",
+    durationSeconds: 70,
+    videoUrl: "https://www.loom.com/share/d3c09d130528403e855c56c5c26e54b8",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" y1="11" x2="22" y2="16"></line><line x1="22" y1="11" x2="17" y2="16"></line></svg>`
+  },
+  {
+    id: "Editing the Contact Page Without Code",
+    title: "Editing the Contact Page Without Code",
+    category: "Editing",
+    level: "Intermediate",
+    duration: "1m 26s",
+    durationSeconds: 70,
+    videoUrl: "https://www.loom.com/share/09e60509cca84779ba30f423be2367d5",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" y1="11" x2="22" y2="16"></line><line x1="22" y1="11" x2="17" y2="16"></line></svg>`
+  },
+  {
+    id: "Editing Archive and Library Page",
+    title: "Editing Archive and Library Page",
+    category: "Editing",
+    level: "Intermediate",
+    duration: "1m 26s",
+    durationSeconds: 70,
+    videoUrl: "https://www.loom.com/share/54c8a09347a24cec80f94ab72bf65c1d",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" y1="11" x2="22" y2="16"></line><line x1="22" y1="11" x2="17" y2="16"></line></svg>`
+  },
   // {
   //   id: "site-visit-booked",
   //   title: "Site Visit Booked",
